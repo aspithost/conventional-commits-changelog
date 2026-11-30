@@ -8,8 +8,6 @@ vi.mock('node:fs', () => ({
   writeFileSync: vi.fn(),
 }));
 
-vi.mock('@/shared/error/logError.js');
-
 const PACKAGE_PATH = join('path', 'to', 'package');
 const README_PATH = join(PACKAGE_PATH, 'README.md');
 

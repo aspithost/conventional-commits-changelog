@@ -1,4 +1,4 @@
-import type { OnError } from '../../utils/error/types/error.js';
+import type { OnError } from '../../utils/error/errorHandler.js';
 import {
   CommitsParser,
   type CommitsParserOptions,
@@ -42,8 +42,12 @@ export function retrieveValidatedCommits({
   onError,
 }: RetrieveValidatedCommitsOptions & OnError = {}): Iterable<ValidatedCommit> {
   const from = commitsRetrieverOptions?.from === undefined
-    ? new TagRetriever(tagRetrieverOptions).getLatestTag()
+    ? new TagRetriever({
+      ...tagRetrieverOptions,
+      onError,
+    }).getLatestTag()
     : commitsRetrieverOptions.from;
+
   const rawCommits = new CommitsRetriever({
     ...commitsRetrieverOptions,
     from,

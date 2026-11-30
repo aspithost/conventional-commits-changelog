@@ -5,6 +5,18 @@ export interface DirectoriesReaderOptions {
    * @defaultValue `join(process.cwd(), 'packages')`
    */
   directoryPath?: string;
+  /**
+   * Maps package.json names to commit scopes.
+   *
+   * @example
+   * ```
+   * const packageNameToScope = {
+   *   '@abelspithost/my-package': 'my-package',
+   *   'button-with-very-long-name': 'button',
+   * };
+   * ```
+   */
+  packageNameToScope?: Readonly<Record<string, string>>;
 }
 
 /**

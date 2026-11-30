@@ -1,4 +1,4 @@
-import type { ErrorHandler } from '../../../utils/error/logError.js';
+import type { ErrorHandler } from '../../../utils/error/errorHandler.js';
 
 export function logRejectedPromises(
   releasePackagesResults: PromiseSettledResult<void>[],

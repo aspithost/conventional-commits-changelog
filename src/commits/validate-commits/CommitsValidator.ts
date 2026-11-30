@@ -1,5 +1,5 @@
-import type { ErrorHandler } from '../../utils/error/logError.js';
-import type { OnError } from '../../utils/error/types/error.js';
+import type { ErrorHandler } from '../../utils/error/errorHandler.js';
+import type { OnError } from '../../utils/error/errorHandler.js';
 import type { ParsedCommits } from '../parse-commits/CommitsParser.js';
 
 import { type CommitSchema, commitSchema } from './schemas/commit.js';

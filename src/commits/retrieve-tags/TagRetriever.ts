@@ -1,5 +1,5 @@
-import type { ErrorHandler } from '../../utils/error/logError.js';
-import type { OnError } from '../../utils/error/types/error.js';
+import type { ErrorHandler } from '../../utils/error/errorHandler.js';
+import type { OnError } from '../../utils/error/errorHandler.js';
 import { execFileSyncWrapper } from '../../utils/node/execFileSync.js';
 
 import { type TagRetrieverOptions, tagRetrieverOptions } from './schemas/tagRetrieverOptions.js';
@@ -35,10 +35,10 @@ export class TagRetriever {
     try {
       return this.#execGit(['symbolic-ref', this.#remoteSymbolicRef]);
     } catch (err) {
-      this.#onError?.(
-        `WARN: No remote symbolic reference found. Defaults to ${FALLBACK_REMOTE_BRANCH}.`,
-        err,
-      );
+      const warning
+        = `[warn] No remote symbolic reference found; defaulting to ${FALLBACK_REMOTE_BRANCH}.`;
+      console.warn(warning);
+      this.#onError?.(warning, err);
       return FALLBACK_REMOTE_BRANCH;
     }
   }
@@ -52,7 +52,10 @@ export class TagRetriever {
         remoteBranch,
       ]);
     } catch (err) {
-      this.#onError?.('WARN: no tags found on remote branch.', err);
+      const warning
+        = '[warn] No tags found on the remote branch; retrieving full commit history.';
+      console.warn(warning);
+      this.#onError?.(warning, err);
       return null;
     }
   }
