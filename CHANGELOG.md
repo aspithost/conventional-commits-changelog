@@ -1,5 +1,11 @@
 
 
+## 0.1.1 (2026-12-01)
+
+### :bug: Bug Fixes
+
+* remove extra output after npm version command ([d9302e3](https://github.com/aspithost/conventional-commits-changelog/commit/d9302e32ccec0980a2a5bdf5472f95241af8a736))
+
 ## 0.1.0 (2026-11-30)
 
 ### :sparkles: Features
