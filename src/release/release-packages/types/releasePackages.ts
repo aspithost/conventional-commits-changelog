@@ -4,7 +4,7 @@ import type {
 import type {
   DirectoriesReaderOptions,
 } from '../../../read-directories/types/directoriesReader.js';
-import type { OnError } from '../../../utils/error/types/error.js';
+import type { OnError } from '../../../utils/error/errorHandler.js';
 import type { BaseReleaseOptions } from '../../release/schemas/releaseOptions.js';
 
 interface BaseReleasePackageOptions extends Omit<

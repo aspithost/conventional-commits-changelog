@@ -276,11 +276,11 @@ describe('releasePackages', () => {
       ], onError, 'A package release failed.');
   });
 
-  it('should not handle errors if the user opted out of error handling', async () => {
+  it('should not handle errors if the user did not opt-in to error handling', async () => {
     const writeChangelogError = new Error('Failed to release package');
     mockWriteChangelog.mockResolvedValueOnce(Promise.reject(writeChangelogError));
 
-    await releasePackages({ onError: null });
+    await releasePackages({ onError: undefined });
 
     expect(vi.mocked(logRejectedPromises)).not.toHaveBeenCalled();
   });

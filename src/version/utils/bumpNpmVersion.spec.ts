@@ -6,8 +6,6 @@ vi.mock('node:child_process', () => ({
   execSync: vi.fn(),
 }));
 
-vi.mock('@/shared/error/logError.js');
-
 describe('bumpNpmVersion', () => {
   beforeEach(() => {
     vi.mocked(execSync);

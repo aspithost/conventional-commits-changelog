@@ -1,5 +1,4 @@
 import { retrieveValidatedCommits } from '../../commits/utils/retrieveValidatedCommits.js';
-import { logError } from '../../utils/error/logError.js';
 import { bumpVersion } from '../../version/bumpVersion.js';
 import { createChangelogWriter } from '../../write-changelog/utils/createChangelogWriter.js';
 import { determineReleaseType } from '../utils/determineReleaseType.js';
@@ -39,7 +38,7 @@ export async function release({
   releaseType: _releaseType,
   releaseVersion,
   tagRetrieverOptions,
-  onError = logError,
+  onError,
 }: ReleaseOptions = {}): Promise<void> {
   validateReleaseInput({
     changelogWriterOptions,

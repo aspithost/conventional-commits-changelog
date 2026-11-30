@@ -1,6 +1,5 @@
 import { retrieveValidatedCommits } from '../../commits/utils/retrieveValidatedCommits.js';
 import { DirectoriesReader } from '../../read-directories/DirectoriesReader.js';
-import { logError } from '../../utils/error/logError.js';
 import { bumpVersion } from '../../version/bumpVersion.js';
 import { createChangelogWriter } from '../../write-changelog/utils/createChangelogWriter.js';
 import { determineReleaseType } from '../utils/determineReleaseType.js';
@@ -35,7 +34,7 @@ export async function releasePackages({
   isDryRun = false,
   isUpdateReadme = false,
   tagRetrieverOptions,
-  onError = logError,
+  onError,
 }: ReleasePackagesOptions = {}): Promise<void> {
   // Read package directories and map package.json name to directory path
   const directoriesReader = new DirectoriesReader(directoriesReaderOptions);
@@ -72,7 +71,7 @@ export async function releasePackages({
     if (!releaseType) continue;
     if (isDryRun) {
       console.log(
-        `Dry run: would release package at ${directoryPath} with release type ${releaseType}`,
+        `[dry-run] Would release package at ${directoryPath} with release type ${releaseType}.`,
       );
       continue;
     }
