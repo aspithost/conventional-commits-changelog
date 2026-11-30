@@ -6,8 +6,6 @@ vi.mock('../../utils/node/execFileSync.js', () => ({
   execFileSyncWrapper: vi.fn(),
 }));
 
-vi.mock('@/shared/error/logError.js');
-
 const mockOnError = vi.fn();
 
 describe('CommitsRetriever', () => {

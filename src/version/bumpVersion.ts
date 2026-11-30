@@ -1,4 +1,4 @@
-import type { OnError } from '../utils/error/types/error.js';
+import type { OnError } from '../utils/error/errorHandler.js';
 
 import { bumpNpmVersion } from './utils/bumpNpmVersion.js';
 import { updateReadme } from './utils/updateReadme.js';

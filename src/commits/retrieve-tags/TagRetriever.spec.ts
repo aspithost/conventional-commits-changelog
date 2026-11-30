@@ -89,6 +89,8 @@ describe('TagRetriever', () => {
     'should fall back to origin/main and log a warning when git cannot find a remote branch',
     () => {
       const SYMBOLIC_REF_ERROR = new Error('Some symbolic ref error');
+      const warning
+        = `[warn] No remote symbolic reference found; defaulting to ${FALLBACK_REMOTE_BRANCH}.`;
       vi.mocked(execFileSyncWrapper)
         .mockImplementationOnce(() => {
           throw SYMBOLIC_REF_ERROR;
@@ -108,15 +110,14 @@ describe('TagRetriever', () => {
         ],
         process.cwd(),
       );
-      expect(MOCK_ON_ERROR).toHaveBeenCalledExactlyOnceWith(
-        `WARN: No remote symbolic reference found. Defaults to ${FALLBACK_REMOTE_BRANCH}.`,
-        SYMBOLIC_REF_ERROR,
-      );
+      expect(MOCK_ON_ERROR).toHaveBeenCalledExactlyOnceWith(warning, SYMBOLIC_REF_ERROR);
     },
   );
 
   it('should return null and log a warning when no tags exist on the remote branch', () => {
     const TAG_ERROR = new Error('no tags found error');
+    const warning
+      = '[warn] No tags found on the remote branch; retrieving full commit history.';
     vi.mocked(execFileSyncWrapper)
       .mockReturnValueOnce('refs/remotes/origin/some-branch-not-relevant-for-this-test')
       .mockImplementationOnce(() => {
@@ -126,10 +127,6 @@ describe('TagRetriever', () => {
     const latestTag = new TagRetriever({ onError: MOCK_ON_ERROR }).getLatestTag();
 
     expect(latestTag).toBeNull();
-    expect(MOCK_ON_ERROR).toHaveBeenCalledExactlyOnceWith(
-      'WARN: no tags found on remote branch. Will retrieve full commit history.',
-      TAG_ERROR,
-    );
-
+    expect(MOCK_ON_ERROR).toHaveBeenCalledExactlyOnceWith(warning, TAG_ERROR);
   });
 });

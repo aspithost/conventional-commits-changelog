@@ -1,5 +1,4 @@
 import type { ValidatedCommit } from '../../commits/validate-commits/CommitsValidator.js';
-import type { OnError } from '../../utils/error/types/error.js';
 import { bumpVersion } from '../../version/bumpVersion.js';
 import { determineReleaseType } from '../utils/determineReleaseType.js';
 
@@ -138,7 +137,6 @@ describe('release', () => {
           RELEASE_TYPE,
           expect.objectContaining({
             isUpdateReadme: false,
-            onError: expect.any(Function) as OnError,
           }),
         );
       },
@@ -159,7 +157,6 @@ describe('release', () => {
         RELEASE_VERSION,
         expect.objectContaining({
           isUpdateReadme: false,
-          onError: expect.any(Function) as OnError,
         }),
       );
     });

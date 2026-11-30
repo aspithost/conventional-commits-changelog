@@ -1,4 +1,4 @@
-import type { OnError } from '../../utils/error/types/error.js';
+import type { OnError } from '../../utils/error/errorHandler.js';
 import { execFileSyncWrapper } from '../../utils/node/execFileSync.js';
 
 import {

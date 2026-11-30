@@ -1,5 +1,3 @@
-import { join } from 'node:path';
-
 import { retrieveValidatedCommits } from '../../commits/utils/retrieveValidatedCommits.js';
 import type { ValidatedCommit } from '../../commits/validate-commits/CommitsValidator.js';
 import { DirectoriesReader } from '../../read-directories/DirectoriesReader.js';
@@ -84,24 +82,29 @@ vi.mock('./utils/logRejectedPromises.js', () => ({
 
 describe('releasePackages', () => {
   describe('reading directories', () => {
-    it('should read the directories in the provided directory path', async () => {
+    it('should pass the directory reader options to DirectoriesReader', async () => {
       const DIRECTORY_PATH = 'packages';
+      const packageNameToScope = {
+        '@some-scope/button': 'button',
+      };
 
       await releasePackages({
-        directoriesReaderOptions: { directoryPath: DIRECTORY_PATH },
+        directoriesReaderOptions: {
+          directoryPath: DIRECTORY_PATH,
+          packageNameToScope,
+        },
       });
 
-      expect(DirectoriesReader).toHaveBeenCalledWith({
+      expect(DirectoriesReader).toHaveBeenCalledExactlyOnceWith({
         directoryPath: DIRECTORY_PATH,
+        packageNameToScope,
       });
     });
 
     it('should read the packages directory by default', async () => {
       await releasePackages();
 
-      expect(DirectoriesReader).toHaveBeenCalledWith({
-        directoryPath: join(process.cwd(), 'packages'),
-      });
+      expect(DirectoriesReader).toHaveBeenCalledExactlyOnceWith(undefined);
     });
 
     it(
@@ -273,11 +276,11 @@ describe('releasePackages', () => {
       ], onError, 'A package release failed.');
   });
 
-  it('should not handle errors if the user opted out of error handling', async () => {
+  it('should not handle errors if the user did not opt-in to error handling', async () => {
     const writeChangelogError = new Error('Failed to release package');
     mockWriteChangelog.mockResolvedValueOnce(Promise.reject(writeChangelogError));
 
-    await releasePackages({ onError: null });
+    await releasePackages({ onError: undefined });
 
     expect(vi.mocked(logRejectedPromises)).not.toHaveBeenCalled();
   });

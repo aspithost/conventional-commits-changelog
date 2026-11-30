@@ -1,7 +1,7 @@
 import type {
   RetrieveValidatedCommitsOptions,
 } from '../../commits/utils/retrieveValidatedCommits.js';
-import type { OnError } from '../../utils/error/types/error.js';
+import type { OnError } from '../../utils/error/errorHandler.js';
 import type { ChangelogWriterOptions } from '../../write-changelog/ChangelogWriter.js';
 
 export interface GenerateChangelogOptions extends OnError, RetrieveValidatedCommitsOptions {

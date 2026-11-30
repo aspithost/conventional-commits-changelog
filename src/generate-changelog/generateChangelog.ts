@@ -1,5 +1,3 @@
-import { logError } from '../utils/error/logError.js';
-
 import type { GenerateChangelogOptions } from './types/generateChangelog.js';
 import {
   generateChangelogVersioned,
@@ -38,7 +36,7 @@ export async function generateChangelog({
   directoryPath = process.cwd(),
   isDryRun = false,
   tagRetrieverOptions,
-  onError = logError,
+  onError,
 }: GenerateChangelogOptions = {}): Promise<void> {
   const tags = getVersionTags({
     cwd: directoryPath,
