@@ -174,7 +174,7 @@ describe('DirectoriesReader', () => {
 
   describe('getters', () => {
     describe('packagesDirectoriesMap', () => {
-      describe('user provides a packageNameToScopeMap', () => {
+      describe('user provides a packageNameToScope object', () => {
         const DIRECTORY_PATH = '/path/to/packages';
         const NESTED_DIRECTORY = 'package-one';
         const PACKAGE_DIRENT = createDirent(true, NESTED_DIRECTORY, DIRECTORY_PATH);
@@ -185,11 +185,13 @@ describe('DirectoriesReader', () => {
 
         it('should map the package name to the configured commit scope', () => {
           const PACKAGE_SCOPE = 'custom-scope';
-          const packageNameToScopeMap = new Map([[PACKAGE_JSON_NAME, PACKAGE_SCOPE]]);
+          const packageNameToScope = {
+            [PACKAGE_JSON_NAME]: PACKAGE_SCOPE,
+          };
 
           const directoriesReader = new DirectoriesReader({
             directoryPath: DIRECTORY_PATH,
-            packageNameToScopeMap,
+            packageNameToScope,
           });
 
           expect(directoriesReader.packagesDirectoriesMap)
@@ -208,7 +210,9 @@ describe('DirectoriesReader', () => {
           () => {
             const directoriesReader = new DirectoriesReader({
               directoryPath: DIRECTORY_PATH,
-              packageNameToScopeMap: new Map([['@some-scope/other-package', 'other']]),
+              packageNameToScope: {
+                '@some-scope/other-package': 'other',
+              },
             });
 
             expect(directoriesReader.packagesDirectoriesMap)
@@ -222,9 +226,10 @@ describe('DirectoriesReader', () => {
               ]));
           },
         );
+
       });
 
-      describe('user does not provide a packageNameToScopeMap', () => {
+      describe('user does not provide a package name to scope name mapping', () => {
         it(
           'should return a map of stripped package names (excl. scope) to their directory paths',
           () => {

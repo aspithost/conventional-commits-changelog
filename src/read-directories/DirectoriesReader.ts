@@ -9,16 +9,18 @@ import type {
   PackagesDirectoriesMap,
 } from './types/directoriesReader.js';
 
+type PackageNameToScope = DirectoriesReaderOptions['packageNameToScope'];
+
 export class DirectoriesReader {
   readonly #packagesDirectoryMap: PackagesDirectoriesMap;
 
   constructor({
     directoryPath = join(process.cwd(), 'packages'),
-    packageNameToScopeMap,
+    packageNameToScope,
   }: DirectoriesReaderOptions = {}) {
     this.#packagesDirectoryMap = this.#createPackagesDirectoryMap(
       directoryPath,
-      packageNameToScopeMap,
+      packageNameToScope,
     );
   }
 
@@ -28,7 +30,7 @@ export class DirectoriesReader {
 
   #createPackagesDirectoryMap(
     directoryPath: string,
-    packageNameToScopeMap?: Map<string, string>,
+    packageNameToScopeMap?: PackageNameToScope,
   ): PackagesDirectoriesMap {
     const directories = this.#readDirectories(directoryPath);
     const filteredDirectories = this.#filterDirectories(directories);
@@ -56,7 +58,7 @@ export class DirectoriesReader {
   #addMapEntries(
     packagesDirectoryMap: PackagesDirectoriesMap,
     directories: Dirent[],
-    packageNameToScopeMap?: Map<string, string>,
+    packageNameToScopeMap?: PackageNameToScope,
   ): PackagesDirectoriesMap {
     for (const directory of directories) {
       const directoryPath = join(directory.parentPath, directory.name);
@@ -104,9 +106,9 @@ export class DirectoriesReader {
     packagesDirectoryMap: PackagesDirectoriesMap,
     packageName: string,
     directoryPath: string,
-    packageNameToScopeMap?: Map<string, string>,
+    packageNameToScopeMap?: PackageNameToScope,
   ): void {
-    const scopeEntry = packageNameToScopeMap?.get(packageName);
+    const scopeEntry = packageNameToScopeMap?.[packageName];
     if (scopeEntry) {
       packagesDirectoryMap.set(scopeEntry, { directoryPath });
       return;

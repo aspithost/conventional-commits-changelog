@@ -6,17 +6,17 @@ export interface DirectoriesReaderOptions {
    */
   directoryPath?: string;
   /**
-   * Maps package.json names to a commit scope.
+   * Maps package.json names to commit scopes.
    *
    * @example
    * ```
-   * const packageToScopeMap = new Map<string, string>([
-   *   ['@abelspithost/my-package', 'my-package'],
-   *   ['button-with-very-long-name', 'button']
-   * ]);
+   * const packageNameToScope = {
+   *   '@abelspithost/my-package': 'my-package',
+   *   'button-with-very-long-name': 'button',
+   * };
    * ```
    */
-  packageNameToScopeMap?: Map<string, string>;
+  packageNameToScope?: Readonly<Record<string, string>>;
 }
 
 /**

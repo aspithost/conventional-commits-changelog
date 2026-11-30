@@ -128,17 +128,17 @@ By default, `releasePackages` strips the npm scope from each discovered `package
 feat(package-a): add a new option
 ```
 
-Set `directoriesReaderOptions.packageNameToScopeMap` to map full `package.json` names to different commit scope names. Packages without an entry in the map keep the default stripped-name behavior.
+Set `directoriesReaderOptions.packageNameToScope` to map full `package.json` names to different commit scope names. Packages without an entry keep the default stripped-name behavior.
 
 ```ts
 import { releasePackages } from '@abelspithost/conventional-commits-changelog';
 
 await releasePackages({
   directoriesReaderOptions: {
-    packageNameToScopeMap: new Map([
-      ['@some-scope/very-long-package-name', 'package'],
-      ['button-components', 'button'],
-    ]),
+    packageNameToScope: {
+      '@some-scope/very-long-package-name': 'package',
+      'button-components': 'button',
+    },
   },
 });
 ```
@@ -160,7 +160,7 @@ The command searches directories recursively. Use `--cwd` to narrow the search f
 | `changelogWriterOptions`                 | None                            | Changelog writer settings. Set `remoteRepositoryInformation` (`host`, `owner`, `repository`) to build links. |
 | `commitsParserOptions`                   | None                            | Commit parser settings. Set `parserStreamOptions` to change how the library parses commit messages.          |
 | `commitsRetrieverOptions`                | None                            | Git settings for retrieving commits: `commitFormat`, `cwd`, `from`, and `to`.                                |
-| `directoriesReaderOptions.packageNameToScopeMap` | None                    | Maps full `package.json` names to commit scope names. Packages without a match use the stripped package name. |
+| `directoriesReaderOptions.packageNameToScope` | None                    | Maps full `package.json` names to commit scope names. Packages without a match use the stripped package name. |
 | `onError`                                | None                            | Handler for errors that the library reports without throwing. Set it to `null` to opt out.      
 | `tagRetrieverOptions`                    | None                            | Git settings for finding the latest tag: `cwd` and `remoteSymbolicRef`.                                      |             |
 

@@ -84,18 +84,20 @@ describe('releasePackages', () => {
   describe('reading directories', () => {
     it('should pass the directory reader options to DirectoriesReader', async () => {
       const DIRECTORY_PATH = 'packages';
-      const packageNameToScopeMap = new Map([['@some-scope/button', 'button']]);
+      const packageNameToScope = {
+        '@some-scope/button': 'button',
+      };
 
       await releasePackages({
         directoriesReaderOptions: {
           directoryPath: DIRECTORY_PATH,
-          packageNameToScopeMap,
+          packageNameToScope,
         },
       });
 
       expect(DirectoriesReader).toHaveBeenCalledExactlyOnceWith({
         directoryPath: DIRECTORY_PATH,
-        packageNameToScopeMap,
+        packageNameToScope,
       });
     });
 
