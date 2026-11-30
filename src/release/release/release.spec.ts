@@ -1,5 +1,4 @@
 import type { ValidatedCommit } from '../../commits/validate-commits/CommitsValidator.js';
-import type { OnError } from '../../utils/error/errorHandler.js';
 import { bumpVersion } from '../../version/bumpVersion.js';
 import { determineReleaseType } from '../utils/determineReleaseType.js';
 
