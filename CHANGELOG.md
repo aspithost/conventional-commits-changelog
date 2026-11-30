@@ -1,5 +1,13 @@
 
 
+## 0.1.0 (2026-11-30)
+
+### :sparkles: Features
+
+* allow custom mapping of package.json name to scope name for releasePackages ([e5af9f3](https://github.com/aspithost/conventional-commits-changelog/commit/e5af9f35607037e34f5ab41187b4e305c593140c))
+* log warnings and messages to console, make error handler optional ([a6d9130](https://github.com/aspithost/conventional-commits-changelog/commit/a6d913013fe1f2ee6ad810a4e0f3b98d86f264c3))
+* simplify package to scope mapping for consumers ([fc09e1c](https://github.com/aspithost/conventional-commits-changelog/commit/fc09e1c5f381cb27d43221f4bb3058dcf74028ae))
+
 ## 0.0.5 (2026-11-24)
 
 ### :bug: Bug Fixes
