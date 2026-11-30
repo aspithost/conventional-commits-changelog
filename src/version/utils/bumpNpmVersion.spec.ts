@@ -34,6 +34,22 @@ describe('bumpNpmVersion', () => {
     expect(result).toBe('2.0.0');
   });
 
+  it('should ignore extra npm output after the version', () => {
+    vi.mocked(execSync).mockReturnValue(
+      'v0.1.1\n\nup to date in 394ms\n\n21 packages are looking for funding\n',
+    );
+
+    expect(bumpNpmVersion('/path/to/package', 'patch')).toBe('0.1.1');
+  });
+
+  it('should throw an error if the output contains no version', () => {
+    vi.mocked(execSync).mockReturnValue('up to date in 394ms\n');
+
+    expect(() => bumpNpmVersion('/path/to/package', 'patch')).toThrow(
+      'Error bumping version in folder path: /path/to/package',
+    );
+  });
+
   it('should throw an error if npm version fails', () => {
     const ERROR = new Error('npm version failed');
     vi.mocked(execSync).mockImplementation(() => {
