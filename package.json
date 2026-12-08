@@ -31,7 +31,9 @@
     "release-packages": "./dist/cli/release-packages/cliReleasePackages.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "files",
+    "!src/**/*.spec.ts"
   ],
   "engines": {
     "node": ">=26"
