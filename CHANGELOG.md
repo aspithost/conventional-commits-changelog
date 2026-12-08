@@ -1,5 +1,15 @@
 
 
+## 0.1.2 (2026-12-08)
+
+### :bug: Bug Fixes
+
+* adds minimatch to overrides, fixes security issue ([4eab5f5](https://github.com/aspithost/conventional-commits-changelog/commit/4eab5f5600f83f3138853019294ade2170a7ff99))
+
+### :books: Documentation
+
+* adds src folder to files, improves dx ([5befdc2](https://github.com/aspithost/conventional-commits-changelog/commit/5befdc2e7007d7a2eaef3041c97e53dced196717))
+
 ## 0.1.1 (2026-12-01)
 
 ### :bug: Bug Fixes
