@@ -32,7 +32,7 @@
   },
   "files": [
     "dist",
-    "files",
+    "src",
     "!src/**/*.spec.ts"
   ],
   "engines": {
