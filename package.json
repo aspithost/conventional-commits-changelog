@@ -1,6 +1,6 @@
 {
   "name": "@abelspithost/conventional-commits-changelog",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A conventional commits changelog and release tool with monorepo support",
   "keywords": [
     "conventional-changelog-monorepo",
@@ -32,7 +32,7 @@
   },
   "files": [
     "dist",
-    "files",
+    "src",
     "!src/**/*.spec.ts"
   ],
   "engines": {

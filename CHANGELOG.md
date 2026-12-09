@@ -1,5 +1,11 @@
 
 
+## 0.1.3 (2026-12-09)
+
+### :bug: Bug Fixes
+
+* set src in files to allow improved dx ([3b0d096](https://github.com/aspithost/conventional-commits-changelog/commit/3b0d096a014c04ce8a9d74db75eeeda63728521d))
+
 ## 0.1.2 (2026-12-08)
 
 ### :bug: Bug Fixes
